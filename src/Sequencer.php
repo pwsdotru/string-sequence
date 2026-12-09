@@ -84,7 +84,10 @@ class Sequencer
 
     private function isIntNumeric(string $input): bool
     {
-        return is_numeric($input) && $input === (string)(int)$input;
+        if (in_array(substr($input, 0, 1), ['-', '+'])) {
+            $input = substr($input, 1);
+        }
+        return ctype_digit($input);
     }
 
     private function isPeriod(string $input): bool

@@ -119,6 +119,7 @@ final class SequencerTest extends TestCase
             ["erets", false],
             ["45w", false],
             ["56789", true],
+            ["+78", true],
         ];
     }
 
